@@ -6,9 +6,9 @@
 
 | # | Datum | Tool | Prompt | Zweck | Übernommen | Korrigiert/Abgelehnt | Prüfmethode |
 |---|---|---|---|---|---|---|---|
-| 1 | 2026-12-13 | Claude (Projekt-Chat) | [P1](#p1) | Aufgabe analysieren, Scope und Reihenfolge festlegen | Reihenfolge B vor A, Format-Filter als Scope | … | Abgleich mit Angabe-PDF und Repo-Stand `e1930d2` |
-| 2 | 2026-12-13 | Claude (Projekt-Chat) | [P2](#p2) | ESLint-Config + CI-Workflow entwerfen | Grundgerüst übernommen | … | `npm run lint` lokal, CI-Run, Block-Test (Screenshot) |
-| 3 | 2026-12-13 | Claude (Projekt-Chat) | [P3](#p3) | Generieren des Features: Format Filter | Code übernommen | … | `npm run lint`, `npm run type-check`, `npm run build`, manuelles Testen mit `npm run dev` lokal, CI-Run, Block-Test |
+| 1 | 2026-12-13 | Claude (Projekt-Chat) | [P1](#p1) | Aufgabe analysieren, Scope und Reihenfolge festlegen | Reihenfolge B vor A, Format-Filter als Scope | Zuerst den Vorschlag hinterfragt, den AI-Log als Tabelle zu führen. Nach Prüfung der Möglichkeiten doch übernommen. | Abgleich mit Angabe-PDF und Repo-Stand `e1930d2` |
+| 2 | 2026-12-13 | Claude (Projekt-Chat) | [P2](#p2) | ESLint-Config + CI-Workflow entwerfen | Grundgerüst übernommen | Beim Übernehmen des package.json-Diffs ist "build-only" verloren gegangen, CI hat es nicht erkannt. Wurde behoben in `3197d66`. | `npm run lint` lokal, CI-Run, [Block-Test](Screenshots/Test-ConstUnusedAny_BlockedMerge.png) |
+| 3 | 2026-12-13 | Claude (Projekt-Chat) | [P3](#p3) | Generieren des Features: Format Filter | Code übernommen | Keine Änderung, da alle Tests positiv verlaufen sind. | `npm run lint`, `npm run type-check`, `npm run build`, manuelles Testen mit `npm run dev` lokal, manuell: [Workshop](Screenshots/Test-FilterWorkshop.png) → 3/20, [Podium](Screenshots/Test-FilterPodium.png) → 1/20, [Vortrag](Screenshots/Test-FilterVortrag.png) → 16/20, [Podium + Fortgeschritten](Screenshots/Test-FilterPodium2.png) → 0/20, [Reset](Screenshots/Test-FilterReset.png) → 20/20; [CI-Check PR #15 grün](Screenshots/Test-AICode_Lint.png) |
 
 ## Prompt-Wortlaut
 
@@ -23,5 +23,10 @@
 
 ## Bewusst nicht mit AI erzeugt
 
-**Stelle:** …
-**Begründung:** …
+**Stelle:** Abschnitt „AI-Reflexion“ im README.md
+
+**Begründung:** Die Antworten sollen meine eigene Perspektive zeigen. Ein generierter Text wäre genau die „geglättete“ Version, die die Angabe ausschließen will. AI wurde nur für Feedback zu Länge, Konkretheit und Tippfehlern genutzt, nicht für den Inhalt.
+
+**Stelle:** Der Runtime-Check im Dev-Modus
+
+**Begründung:** Die fachliche Kontrolle, ob das Feature so funktioniert wie gedacht, habe ich bewusst selbst gemacht und nicht delegiert.
