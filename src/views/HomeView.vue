@@ -10,6 +10,7 @@ const { conference, sessions, speakers, tracks, isLoading, error } = useConferen
 const selectedTrack = ref('')
 const selectedDay = ref('')
 const selectedLevel = ref('')
+const selectedFormat = ref('')
 
 const dateFormat = new Intl.DateTimeFormat('de-AT', {
   day: 'numeric',
@@ -28,7 +29,8 @@ const filteredSessions = computed(() =>
     (s) =>
       (!selectedTrack.value || s.trackId === selectedTrack.value) &&
       (!selectedDay.value || s.day === selectedDay.value) &&
-      (!selectedLevel.value || s.level === selectedLevel.value),
+      (!selectedLevel.value || s.level === selectedLevel.value) &&
+      (!selectedFormat.value || s.format === selectedFormat.value),
   ),
 )
 </script>
@@ -72,6 +74,7 @@ const filteredSessions = computed(() =>
           v-model:track="selectedTrack"
           v-model:day="selectedDay"
           v-model:level="selectedLevel"
+          v-model:format="selectedFormat"
         />
 
         <p role="status" data-testid="result-count">

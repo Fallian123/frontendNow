@@ -1,17 +1,18 @@
 <script setup lang="ts">
 import BaseButton from '@/components/base/BaseButton.vue'
 import { useConferenceData } from '@/composables/useConferenceData'
-import { SESSION_LEVELS } from '@/types/conference'
+import { SESSION_FORMATS, SESSION_LEVELS } from '@/types/conference'
 import { formatDay } from '@/utils/format'
 
 /**
  * Feature-Komponente: Filterleiste für die Programmübersicht.
  * Rein darstellend: Der Filterzustand gehört der aufrufenden View und wird über
- * drei v-model-Bindings gelesen und geschrieben. Leerer String = „Alle“ (kein Filter).
+ * vier v-model-Bindings gelesen und geschrieben. Leerer String = „Alle“ (kein Filter).
  */
 const track = defineModel<string>('track', { default: '' })
 const day = defineModel<string>('day', { default: '' })
 const level = defineModel<string>('level', { default: '' })
+const format = defineModel<string>('format', { default: '' })
 
 const { tracks, conference } = useConferenceData()
 
@@ -19,6 +20,7 @@ function reset(): void {
   track.value = ''
   day.value = ''
   level.value = ''
+  format.value = ''
 }
 </script>
 
@@ -48,6 +50,13 @@ function reset(): void {
       </select>
     </label>
 
+    <label class="filter__field">
+      Format
+      <select v-model="format">
+        <option value="">Alle Formate</option>
+        <option v-for="f in SESSION_FORMATS" :key="f" :value="f">{{ f }}</option>
+      </select>
+    </label>
     <BaseButton variant="ghost" @click="reset">Filter zurücksetzen</BaseButton>
   </form>
 </template>

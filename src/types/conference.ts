@@ -6,7 +6,8 @@
 /** Reihenfolge = fachliche Reihenfolge (für Filter-Dropdown); der Typ wird daraus abgeleitet. */
 export const SESSION_LEVELS = ['Einsteiger', 'Fortgeschritten', 'Experte'] as const
 export type SessionLevel = (typeof SESSION_LEVELS)[number]
-export type SessionFormat = 'Vortrag' | 'Workshop' | 'Podium'
+export const SESSION_FORMATS = ['Vortrag', 'Workshop', 'Podium'] as const
+export type SessionFormat = (typeof SESSION_FORMATS)[number]
 
 export interface ConferenceInfo {
   name: string
